@@ -1,6 +1,7 @@
 name: CI
 on:
-  push
+  - push
+  - workflow_dispatch
 jobs:
   Lint-and-Test:
     runs-on: ubuntu-latest
