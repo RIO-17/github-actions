@@ -35,6 +35,6 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ${{vars/DOCKER_USERNAME}}/my-git-ci
+          images: ${{vars.DOCKER_USERNAME}}/my-git-ci
       - name: FINAL test
         run: echo ${{steps.meta}}
