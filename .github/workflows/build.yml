@@ -35,4 +35,10 @@ jobs:
         with:
           images: ${{vars.DOCKER_USERNAME}}/my-git-ci
       - name: FINAL test
-        run: echo ${{steps.meta}}
+        run: echo ${{steps.meta.outputs}}
+      - name: push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          tags: ${{steps.meta.outputs.tags}}
+          labels: ${{steps.meta.outputs.labels}}
