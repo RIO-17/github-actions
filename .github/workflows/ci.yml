@@ -1,0 +1,21 @@
+name: CI
+on:
+  push
+jobs:
+  Lint-and-Test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone the Repo
+        uses: actions/checkout@v7
+      - name: Install node js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'npm'
+      - name: Install Modules
+        run: npm ci
+      - name: Run lint 
+        run: npm run lint 
+      - name: Test
+        run: npm run test
+   

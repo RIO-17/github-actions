@@ -8,4 +8,4 @@ jobs:
       - name: hello everyone
         run: echo "hello"
       - name: testing
-        run: ls
+        run: ls 
