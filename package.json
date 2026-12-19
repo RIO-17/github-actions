@@ -1,15 +1,18 @@
 {
-  "name": "git-actions",
+  "name": "taskboard-practice",
   "version": "1.0.0",
-  "description": "testing only",
-  "license": "ISC",
-  "author": "",
-  "type": "commonjs",
-  "main": "index.js",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
   "scripts": {
-    "start": "node index.js",
-    "test": "node --test",
-    "lint": "eslint ."
+    "start": "npm run start --workspace backend",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "build": "npm run build --workspace frontend",
+    "test": "npm run test --workspace backend",
+    "lint": "eslint . --ext .js,.jsx",
+    "db:setup": "npm run db:setup --workspace backend"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

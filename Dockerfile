@@ -1,11 +1,29 @@
+FROM node:24-alpine AS build
+
+WORKDIR /app
+
+COPY package*.json ./
+COPY frontend/package.json ./frontend/package.json
+COPY backend/package.json ./backend/package.json
+RUN npm ci
+
+COPY frontend ./frontend
+COPY backend ./backend
+COPY database ./database
+RUN npm run build
+
 FROM node:24-alpine
 
 WORKDIR /app
 
 COPY package*.json ./
+COPY frontend/package.json ./frontend/package.json
+COPY backend/package.json ./backend/package.json
 RUN npm ci --omit=dev
 
-COPY index.js ./
+COPY --from=build /app/backend ./backend
+COPY --from=build /app/database ./database
+COPY --from=build /app/frontend/dist ./frontend/dist
 
 ENV PORT=3000
 EXPOSE 3000
